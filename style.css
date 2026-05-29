@@ -1,0 +1,163 @@
+/* Reset e box-sizing global */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Body: flex para centralização e altura mínima */
+body {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    color: #0d47a1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 20px;
+    transition: background 0.3s ease;
+}
+
+/* Header e footer */
+header,
+footer {
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Títulos */
+h1 {
+    color: #1565c0;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    transition: color 0.3s ease;
+}
+
+/* Container principal do jogo */
+.game-container {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.12);
+    max-width: 600px;
+    width: 90%;
+    margin: 40px auto;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.game-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 48px rgba(0,0,0,0.15);
+}
+
+/* Tela do jogo */
+.screen {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Botões estilizados */
+button {
+    background-color: #1976d2;
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+button:hover {
+    background-color: #1565c0;
+    transform: scale(1.05);
+}
+
+/* HUD e barras de progresso */
+.hud {
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.progress-bar {
+    background-color: #bbdefb;
+    height: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+#progress {
+    background-color: #2196f3;
+    height: 100%;
+    width: 100%;
+    transition: width 0.5s ease-in-out;
+}
+
+/* Caixa de cenário */
+.scenario-box {
+    background: #f5f5f5;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 5px solid #2196f3;
+    font-size: 18px;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.scenario-box:hover {
+    background: #e3f2fd;
+    transform: translateY(-2px);
+}
+
+/* Choices */
+.choices {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Caixa de explicação */
+.explanation-box {
+    background: #e8f5e9;
+    color: #1b5e20;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: left;
+    margin-top: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .game-container {
+        padding: 20px;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px 0;
+    }
+
+    .scenario-box {
+        font-size: 16px;
+    }
+}

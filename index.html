@@ -1,0 +1,291 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <!-- CONFIGURAÇÕES -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO -->
+    <meta name="description"
+        content="Missão Guardiões da Água - Simulador educativo sobre preservação hídrica para o Concurso Agrinho 2026.">
+    <meta name="keywords"
+        content="Agrinho 2026, água, sustentabilidade, jogo educativo, meio ambiente">
+    <meta name="author" content="Seu Nome">
+
+    <!-- OPEN GRAPH -->
+    <meta property="og:title" content="Guardiões da Água - Agrinho 2026">
+    <meta property="og:description"
+        content="Aprenda a economizar água tomando decisões inteligentes.">
+    <meta property="og:type" content="website">
+
+    <!-- TÍTULO -->
+    <title>💧 Guardiões da Água | Agrinho 2026</title>
+
+    <!-- FONTES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- ÍCONES -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- FAVICON -->
+    <link rel="icon" href="assets/favicon.png">
+
+</head>
+
+<body>
+
+    <!-- PARTÍCULAS / FUNDO -->
+    <div class="background-animation"></div>
+
+    <!-- HEADER -->
+    <header class="main-header">
+
+        <div class="logo-area">
+            <h1>💧 Guardiões da Água</h1>
+            <p class="subtitle">
+                Simulador Ambiental • Concurso Agrinho 2026
+            </p>
+        </div>
+
+        <nav class="top-nav">
+            <a href="#sobre">Sobre</a>
+            <a href="#impacto">Impacto</a>
+            <a href="#ranking">Ranking</a>
+        </nav>
+
+    </header>
+
+    <!-- CONTAINER PRINCIPAL -->
+    <main class="game-container">
+
+        <!-- CARD CENTRAL -->
+        <section class="game-card">
+
+            <!-- STATUS -->
+            <div class="status-bar">
+
+                <div class="status-item">
+                    <i class="fa-solid fa-droplet"></i>
+                    <span id="water-level">100%</span>
+                </div>
+
+                <div class="status-item">
+                    <i class="fa-solid fa-earth-americas"></i>
+                    <span id="planet-status">Planeta Saudável</span>
+                </div>
+
+                <div class="status-item">
+                    <i class="fa-solid fa-star"></i>
+                    <span id="score">0 Pontos</span>
+                </div>
+
+            </div>
+
+            <!-- PROGRESSO -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div id="progress"></div>
+                </div>
+            </div>
+
+            <!-- TELA INICIAL -->
+            <section id="start-screen" class="screen active">
+
+                <div class="hero-area">
+
+                    <img src="assets/water.png"
+                        alt="Planeta Água"
+                        class="hero-image">
+
+                    <h2>Missão de Sobrevivência Hídrica</h2>
+
+                    <p>
+                        Suas decisões vão determinar o futuro da água no planeta.
+                        Cada escolha afeta rios, florestas e cidades inteiras.
+                    </p>
+
+                    <button id="start-btn" class="main-btn">
+                        <i class="fa-solid fa-play"></i>
+                        Iniciar Missão
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- TELA DO JOGO -->
+            <section id="game-screen" class="screen hidden">
+
+                <div class="scenario-box">
+
+                    <div class="scenario-header">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <h3>Situação Atual</h3>
+                    </div>
+
+                    <p id="scenario-text">
+                        Carregando cenário...
+                    </p>
+
+                </div>
+
+                <!-- ESCOLHAS -->
+                <div class="choices">
+
+                    <button id="choice1" class="choice-btn">
+                        Opção 1
+                    </button>
+
+                    <button id="choice2" class="choice-btn">
+                        Opção 2
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- TELA FINAL -->
+            <section id="end-screen" class="screen hidden">
+
+                <div class="final-icon">
+                    🌎
+                </div>
+
+                <h2>Fim da Simulação</h2>
+
+                <p id="result-text"></p>
+
+                <div class="statistics-box">
+
+                    <div class="stat">
+                        <h3>Água Restante</h3>
+                        <p id="final-water">0%</p>
+                    </div>
+
+                    <div class="stat">
+                        <h3>Pontuação</h3>
+                        <p id="final-score">0</p>
+                    </div>
+
+                </div>
+
+                <div class="explanation-box">
+
+                    <h3>🌱 Por que preservar a água?</h3>
+
+                    <p>
+                        Apenas uma pequena parte da água do planeta é potável.
+                        O desperdício causa crises hídricas, seca rios,
+                        destrói ecossistemas e prejudica milhões de pessoas.
+                    </p>
+
+                </div>
+
+                <button id="restart-btn" class="main-btn">
+
+                    <i class="fa-solid fa-rotate-right"></i>
+                    Jogar Novamente
+
+                </button>
+
+            </section>
+
+        </section>
+
+        <!-- SEÇÃO SOBRE -->
+        <section id="sobre" class="info-section">
+
+            <h2>📘 Sobre o Projeto</h2>
+
+            <p>
+                Este projeto foi desenvolvido para conscientizar sobre o uso
+                sustentável da água através de um jogo interativo.
+            </p>
+
+        </section>
+
+        <!-- IMPACTO -->
+        <section id="impacto" class="info-section">
+
+            <h2>🌍 Impactos do Desperdício</h2>
+
+            <div class="impact-grid">
+
+                <div class="impact-card">
+                    <i class="fa-solid fa-water"></i>
+                    <h3>Seca</h3>
+                    <p>Reservatórios diminuem rapidamente.</p>
+                </div>
+
+                <div class="impact-card">
+                    <i class="fa-solid fa-fish"></i>
+                    <h3>Poluição</h3>
+                    <p>Rios contaminados afetam a vida aquática.</p>
+                </div>
+
+                <div class="impact-card">
+                    <i class="fa-solid fa-tree"></i>
+                    <h3>Meio Ambiente</h3>
+                    <p>Florestas sofrem com a escassez hídrica.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- RANKING -->
+        <section id="ranking" class="info-section">
+
+            <h2>🏆 Ranking de Jogadores</h2>
+
+            <ul class="ranking-list">
+                <li>🥇 Guardião Supremo - 980 pts</li>
+                <li>🥈 Protetor Azul - 870 pts</li>
+                <li>🥉 Eco Hero - 790 pts</li>
+            </ul>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+
+        <p>
+            Desenvolvido para o Concurso Agrinho 2026
+        </p>
+
+        <div class="social-links">
+
+            <a href="#">
+                <i class="fa-brands fa-github"></i>
+            </a>
+
+            <a href="#">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+
+        </div>
+
+    </footer>
+
+    <!-- ÁUDIO -->
+    <audio id="click-sound" src="assets/click.mp3"></audio>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
+```
